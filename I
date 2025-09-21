@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bouncing DVD Logo</title>
+    <style>
+        body {
+            background-color: #000;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 800px;
+            height: 600px;
+            border: 5px solid #fff;
+            position: relative;
+        }
+        #dvd-logo {
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 50px;
+            color: white;
+            position: absolute;
+            animation: bounce 5s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="dvd-logo">DVD</div>
+</div>
+
+<script>
+    const container = document.querySelector('.container');
+    const dvdLogo = document.getElementById('dvd-logo');
+
+    let x = Math.random() * (container.offsetWidth - dvdLogo.offsetWidth);
+    let y = Math.random() * (container.offsetHeight - dvdLogo.offsetHeight);
+    let dx = 2; // initial speed and direction for x-axis
+    let dy = 2; // initial speed and direction for y-axis
+
+    const colors = ['#FF5733', '#33FF57', '#3357FF', '#F333FF', '#FFF333'];
+    let currentColorIndex = 0;
+
+    function changeColor() {
+        currentColorIndex = (currentColorIndex + 1) % colors.length;
+        dvdLogo.style.color = colors[currentColorIndex];
+    }
+
+    function animate() {
+        // Update position
+        x += dx;
+        y += dy;
+
+        // Bounce off walls
+        if (x + dvdLogo.offsetWidth > container.offsetWidth || x < 0) {
+            dx = -dx;
+            changeColor();
+        }
+        if (y + dvdLogo.offsetHeight > container.offsetHeight || y < 0) {
+            dy = -dy;
+            changeColor();
+        }
+
+        // Apply new position
+        dvdLogo.style.left = `${x}px`;
+        dvdLogo.style.top = `${y}px`;
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
